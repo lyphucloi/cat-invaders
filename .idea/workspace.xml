@@ -4,17 +4,47 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="8fddd87a-fd28-47fe-9753-e01273137d7a" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/shelf/Changes.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/shelf/Changes/shelved.patch" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="8fddd87a-fd28-47fe-9753-e01273137d7a" name="Changes" comment="[main] init">
+      <change afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/apps/game-client/cmd/client/main.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/buf.gen.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/buf.lock" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/buf.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docker-compose.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/go.mod" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/go.sum" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/migrations/postgres/000001_create_sessions.up.sql" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/pkg/pb/catinvaders/session/v1/session.pb.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/pkg/pb/catinvaders/session/v1/session.pb.gw.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/pkg/pb/catinvaders/session/v1/session_grpc.pb.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/proto/catinvaders/session/v1/session.proto" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/services/game-api/cmd/api/main.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/services/game-api/config/config.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/services/game-api/internal/config/config.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/services/game-api/internal/handler/session.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/services/game-api/internal/postgres/database.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/services/game-api/internal/postgres/session_repository.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/services/game-api/internal/session/repository.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/services/game-api/internal/session/service.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/services/game-api/internal/session/session.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/services/matchmaker/internal/allocation/agones/allocator.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/services/matchmaker/internal/allocation/fake/allocator.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/tests/game-api/health_test.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/tests/game-api/session_test.go" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/third_party/googleapis/google/api/annotations.proto" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/third_party/googleapis/google/api/http.proto" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ChangesViewManager">
+    <option name="groupingKeys">
+      <option value="directory" />
+      <option value="repository" />
+    </option>
   </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
@@ -41,61 +71,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="2.6380372208068565" />
-      <entry key="MS500" value="4.249542166465511" />
-      <entry key="S2" value="4.7917564893515365" />
-      <entry key="S5" value="4.914882023630098" />
-      <entry key="S10" value="4.957132185546413" />
-      <entry key="S30" value="5.149260334859869" />
-      <entry key="S60" value="8.44241537198604" />
-      <entry key="M2" value="22.082448394232603" />
-      <entry key="M5" value="52.06214027150246" />
-      <entry key="M10" value="72.0821939111368" />
-      <entry key="M15" value="80.71274087010488" />
-      <entry key="M30" value="90.60785123069147" />
-      <entry key="H1" value="96.10015193863045" />
-      <entry key="H2" value="98.99683561486145" />
-      <entry key="H4" value="100.48480549231805" />
-      <entry key="D1" value="101.74555058537615" />
-      <entry key="W1" value="101.96360278737845" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.000001183521096" />
+      <entry key="S5" value="1.0043370896206483" />
+      <entry key="S10" value="1.0817062624591667" />
+      <entry key="S30" value="2.031779162297975" />
+      <entry key="S60" value="3.2199823868506643" />
+      <entry key="M2" value="4.388964842855156" />
+      <entry key="M5" value="6.0477987918670255" />
+      <entry key="M10" value="11.303496302305104" />
+      <entry key="M15" value="22.599047877613568" />
+      <entry key="M30" value="69.47563419508778" />
+      <entry key="H1" value="142.19663681287594" />
+      <entry key="H2" value="210.47609618626282" />
+      <entry key="H4" value="258.0758792665841" />
+      <entry key="D1" value="307.0220489945744" />
+      <entry key="W1" value="316.4054742114061" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="7.95824306439164E-105" />
-      <entry key="S5" value="2.2925925657459354E-42" />
-      <entry key="S10" value="1.5141309605664656E-21" />
-      <entry key="S30" value="1.1482976603748208E-7" />
-      <entry key="S60" value="3.3886540991591614E-4" />
-      <entry key="M2" value="0.018408297311699306" />
-      <entry key="M5" value="0.20230445565508995" />
-      <entry key="M10" value="0.4497826760282003" />
-      <entry key="M15" value="0.5870410654908177" />
-      <entry key="M30" value="0.7661860514854184" />
-      <entry key="H1" value="0.8753205421360903" />
-      <entry key="H2" value="0.9355856679834763" />
-      <entry key="H4" value="0.9672567745865006" />
-      <entry key="D1" value="0.9944668178459751" />
-      <entry key="W1" value="0.9992076645051143" />
+      <entry key="MS100" value="3.596188130226359E-216" />
+      <entry key="MS500" value="8.150204026345532E-44" />
+      <entry key="S2" value="1.694952224469303E-11" />
+      <entry key="S5" value="5.4005990890505074E-5" />
+      <entry key="S10" value="0.009221469048812866" />
+      <entry key="S30" value="0.3216960448904863" />
+      <entry key="S60" value="0.7984678014144665" />
+      <entry key="M2" value="1.2622536650154004" />
+      <entry key="M5" value="1.6860792607781907" />
+      <entry key="M10" value="2.2175289758386163" />
+      <entry key="M15" value="2.9118554642462446" />
+      <entry key="M30" value="4.702035220692033" />
+      <entry key="H1" value="6.594026672651151" />
+      <entry key="H2" value="8.034351463934012" />
+      <entry key="H4" value="8.938375965333181" />
+      <entry key="D1" value="9.810735328154362" />
+      <entry key="W1" value="9.972640054456011" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="2.6008059132132026" />
-      <entry key="MS500" value="4.236852080044912" />
-      <entry key="S2" value="4.788123085134856" />
-      <entry key="S5" value="4.9133863972948895" />
-      <entry key="S10" value="4.956377104624631" />
-      <entry key="S30" value="5.1489779731001075" />
-      <entry key="S60" value="8.442281772502108" />
-      <entry key="M2" value="22.099352827281404" />
-      <entry key="M5" value="52.26092051028349" />
-      <entry key="M10" value="72.52845383669143" />
-      <entry key="M15" value="81.29679346011037" />
-      <entry key="M30" value="91.37212646178322" />
-      <entry key="H1" value="96.9743900643358" />
-      <entry key="H2" value="99.93184495576774" />
-      <entry key="H4" value="101.4517648660584" />
-      <entry key="D1" value="102.73996651277821" />
-      <entry key="W1" value="102.96280314886141" />
+      <entry key="MS100" value="0.2679433656340733" />
+      <entry key="MS500" value="0.7684375906440062" />
+      <entry key="S2" value="0.9362726970114431" />
+      <entry key="S5" value="0.9770153166646198" />
+      <entry key="S10" value="1.0652591300478864" />
+      <entry key="S30" value="2.3117709467995775" />
+      <entry key="S60" value="3.981262327350132" />
+      <entry key="M2" value="5.62526676616415" />
+      <entry key="M5" value="7.720112914485181" />
+      <entry key="M10" value="13.512693658620512" />
+      <entry key="M15" value="25.504527183816304" />
+      <entry key="M30" value="74.17346540842738" />
+      <entry key="H1" value="148.78793121764465" />
+      <entry key="H2" value="218.50880062532386" />
+      <entry key="H4" value="267.0133346486211" />
+      <entry key="D1" value="316.8326142467345" />
+      <entry key="W1" value="326.3780895126046" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -103,6 +133,9 @@
   &quot;fromUser&quot;: false
 }</component>
   <component name="ProjectId" id="3MzWGg5Iw4ODMLyQgeSwKB3ebDG" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -111,6 +144,13 @@
   &quot;keyToString&quot;: {
     &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
     &quot;DefaultGoTemplateProperty&quot;: &quot;Go File&quot;,
+    &quot;Go Build.go build api/.executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.go test github.com/lyphucloi/cat-invaders/tests/game-api (1).executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.go test github.com/lyphucloi/cat-invaders/tests/game-api (2).executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.go test github.com/lyphucloi/cat-invaders/tests/game-api (3).executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.go test github.com/lyphucloi/cat-invaders/tests/game-api (4).executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.go test github.com/lyphucloi/cat-invaders/tests/game-api (5).executor&quot;: &quot;Run&quot;,
+    &quot;Go Test.go test github.com/lyphucloi/cat-invaders/tests/game-api.executor&quot;: &quot;Run&quot;,
     &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.GoLinterPluginOnboardingV2&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.GoLinterPluginStorageMigration&quot;: &quot;true&quot;,
@@ -128,10 +168,25 @@
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
     &quot;onboarding.tips.debug.path&quot;: &quot;E:/Work/cat-invaders/main.go&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.keymap&quot;
+    &quot;settings.editor.selected.configurable&quot;: &quot;google.protobuf.language&quot;
   }
 }</component>
-  <component name="RunManager">
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="E:\Work\cat-invaders" />
+      <recent name="E:\Work\cat-invaders\contracts\proto\catinvaders" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Go Test.go test github.com/lyphucloi/cat-invaders/tests/game-api (1)">
+    <configuration name="go build api/" type="GoApplicationRunConfiguration" factoryName="Go Application" nameIsGenerated="true">
+      <module name="cat-invaders" />
+      <working_directory value="$PROJECT_DIR$" />
+      <kind value="PACKAGE" />
+      <package value="github.com/lyphucloi/cat-invaders/services/game-api/cmd/api" />
+      <directory value="$PROJECT_DIR$" />
+      <auto_managed_config_id value="$PROJECT_DIR$/services/game-api/cmd/api" />
+      <method v="2" />
+    </configuration>
     <configuration name="go build cat-invaders/" type="GoApplicationRunConfiguration" factoryName="Go Application" nameIsGenerated="true">
       <module name="cat-invaders" />
       <working_directory value="$PROJECT_DIR$" />
@@ -141,6 +196,70 @@
       <auto_managed_config_id value="$PROJECT_DIR$" />
       <method v="2" />
     </configuration>
+    <configuration name="go test github.com/lyphucloi/cat-invaders/tests/game-api (1)" type="GoTestRunConfiguration" factoryName="Go Test" temporary="true" nameIsGenerated="true">
+      <module name="cat-invaders" />
+      <working_directory value="$PROJECT_DIR$/tests/game-api" />
+      <root_directory value="$PROJECT_DIR$" />
+      <kind value="PACKAGE" />
+      <package value="github.com/lyphucloi/cat-invaders/tests/game-api" />
+      <directory value="$PROJECT_DIR$" />
+      <filePath value="$PROJECT_DIR$" />
+      <framework value="gotest" />
+      <method v="2" />
+    </configuration>
+    <configuration name="go test github.com/lyphucloi/cat-invaders/tests/game-api (3)" type="GoTestRunConfiguration" factoryName="Go Test" temporary="true" nameIsGenerated="true">
+      <module name="cat-invaders" />
+      <working_directory value="$PROJECT_DIR$/tests/game-api" />
+      <root_directory value="$PROJECT_DIR$" />
+      <kind value="PACKAGE" />
+      <package value="github.com/lyphucloi/cat-invaders/tests/game-api" />
+      <directory value="$PROJECT_DIR$" />
+      <filePath value="$PROJECT_DIR$" />
+      <framework value="gotest" />
+      <method v="2" />
+    </configuration>
+    <configuration name="go test github.com/lyphucloi/cat-invaders/tests/game-api (4)" type="GoTestRunConfiguration" factoryName="Go Test" temporary="true" nameIsGenerated="true">
+      <module name="cat-invaders" />
+      <working_directory value="$PROJECT_DIR$/tests/game-api" />
+      <root_directory value="$PROJECT_DIR$" />
+      <kind value="PACKAGE" />
+      <package value="github.com/lyphucloi/cat-invaders/tests/game-api" />
+      <directory value="$PROJECT_DIR$" />
+      <filePath value="$PROJECT_DIR$" />
+      <framework value="gotest" />
+      <method v="2" />
+    </configuration>
+    <configuration name="go test github.com/lyphucloi/cat-invaders/tests/game-api (5)" type="GoTestRunConfiguration" factoryName="Go Test" temporary="true" nameIsGenerated="true">
+      <module name="cat-invaders" />
+      <working_directory value="$PROJECT_DIR$/tests/game-api" />
+      <root_directory value="$PROJECT_DIR$" />
+      <kind value="PACKAGE" />
+      <package value="github.com/lyphucloi/cat-invaders/tests/game-api" />
+      <directory value="$PROJECT_DIR$" />
+      <filePath value="$PROJECT_DIR$" />
+      <framework value="gotest" />
+      <method v="2" />
+    </configuration>
+    <configuration name="go test github.com/lyphucloi/cat-invaders/tests/game-api" type="GoTestRunConfiguration" factoryName="Go Test" temporary="true" nameIsGenerated="true">
+      <module name="cat-invaders" />
+      <working_directory value="$PROJECT_DIR$/tests/game-api" />
+      <root_directory value="$PROJECT_DIR$" />
+      <kind value="PACKAGE" />
+      <package value="github.com/lyphucloi/cat-invaders/tests/game-api" />
+      <directory value="$PROJECT_DIR$" />
+      <filePath value="$PROJECT_DIR$" />
+      <framework value="gotest" />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Go Test.go test github.com/lyphucloi/cat-invaders/tests/game-api (1)" />
+        <item itemvalue="Go Test.go test github.com/lyphucloi/cat-invaders/tests/game-api" />
+        <item itemvalue="Go Test.go test github.com/lyphucloi/cat-invaders/tests/game-api (5)" />
+        <item itemvalue="Go Test.go test github.com/lyphucloi/cat-invaders/tests/game-api (4)" />
+        <item itemvalue="Go Test.go test github.com/lyphucloi/cat-invaders/tests/game-api (3)" />
+      </list>
+    </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>

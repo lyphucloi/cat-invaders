@@ -1,0 +1,79 @@
+syntax = "proto3";
+
+package catinvaders.session.v1;
+
+option go_package = "github.com/lyphucloi/cat-invaders/gen/go/catinvaders/session/v1;sessionv1";
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+
+service SessionService {
+  // Creates a new game session.
+  rpc CreateSession(CreateSessionRequest) returns (CreateSessionResponse) {
+    option (google.api.http) = {
+      post: "/v1/sessions"
+      body: "*"
+    };
+  }
+
+  // Retrieves an existing session.
+  rpc GetSession(GetSessionRequest) returns (GetSessionResponse) {
+    option (google.api.http) = {
+      get: "/v1/sessions/{session_id}"
+    };
+  }
+
+  // Cancels an existing session.
+  rpc CancelSession(CancelSessionRequest) returns (CancelSessionResponse) {
+    option (google.api.http) = {
+      delete: "/v1/sessions/{session_id}"
+    };
+  }
+}
+
+enum SessionStatus {
+  SESSION_STATUS_UNSPECIFIED = 0;
+  SESSION_STATUS_QUEUED = 1;
+  SESSION_STATUS_MATCHING = 2;
+  SESSION_STATUS_READY = 3;
+  SESSION_STATUS_IN_GAME = 4;
+  SESSION_STATUS_COMPLETED = 5;
+  SESSION_STATUS_CANCELLED = 6;
+  SESSION_STATUS_FAILED = 7;
+}
+
+message Session {
+  string id = 1;
+  string player_id = 2;
+  SessionStatus status = 3;
+
+  string server_host = 4;
+  uint32 server_port = 5;
+
+  google.protobuf.Timestamp created_at = 6;
+  google.protobuf.Timestamp updated_at = 7;
+}
+
+message CreateSessionRequest {
+  string player_id = 1;
+}
+
+message CreateSessionResponse {
+  Session session = 1;
+}
+
+message GetSessionRequest {
+  string session_id = 1;
+}
+
+message GetSessionResponse {
+  Session session = 1;
+}
+
+message CancelSessionRequest {
+  string session_id = 1;
+}
+
+message CancelSessionResponse {
+  Session session = 1;
+}

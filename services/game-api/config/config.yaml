@@ -1,0 +1,23 @@
+app:
+  name: cat-invaders-game-api
+  environment: development
+
+server:
+  host: 0.0.0.0
+  port: 8080
+  read_timeout: 5s
+  write_timeout: 10s
+  idle_timeout: 60s
+  shutdown_timeout: 15s
+
+database:
+  driver: postgres
+  url: "postgres://catinvaders:devpassword@localhost:5432/catinvaders?sslmode=disable"
+  max_open_connections: 10
+  max_idle_connections: 5
+  connection_max_lifetime: 30m
+  connection_max_idle_time: 5m
+
+logging:
+  level: debug
+  format: text

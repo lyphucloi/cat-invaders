@@ -1,0 +1,17 @@
+version: v2
+
+modules:
+  - path: proto
+  - path: third_party/googleapis
+
+lint:
+  use:
+    - STANDARD
+  ignore:
+    - third_party/googleapis
+
+breaking:
+  use:
+    - FILE
+  ignore:
+    - third_party/googleapis
