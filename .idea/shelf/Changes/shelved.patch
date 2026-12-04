@@ -1,0 +1,202 @@
+Index: services/matchmaker/cmd/matchmaker/main.go
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/services/matchmaker/cmd/matchmaker/main.go b/services/matchmaker/cmd/matchmaker/main.go
+new file mode 100644
+--- /dev/null	(date 1796354527494)
++++ b/services/matchmaker/cmd/matchmaker/main.go	(date 1796354527494)
+@@ -0,0 +1,1 @@
++package main
+Index: docker-compose.yaml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/docker-compose.yaml b/docker-compose.yaml
+new file mode 100644
+--- /dev/null	(date 1796353877254)
++++ b/docker-compose.yaml	(date 1796353877254)
+@@ -0,0 +1,2 @@
++services:
++  
+\ No newline at end of file
+Index: services/matchmaker/go.mod
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/services/matchmaker/go.mod b/services/matchmaker/go.mod
+new file mode 100644
+--- /dev/null	(date 1796354516947)
++++ b/services/matchmaker/go.mod	(date 1796354516947)
+@@ -0,0 +1,3 @@
++module matchmaker
++
++go 1.27
+Index: apps/game-client/cmd/client/main.go
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/apps/game-client/cmd/client/main.go b/apps/game-client/cmd/client/main.go
+new file mode 100644
+--- /dev/null	(date 1796354359604)
++++ b/apps/game-client/cmd/client/main.go	(date 1796354359604)
+@@ -0,0 +1,1 @@
++package main
+Index: .idea/cat-invaders.iml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/cat-invaders.iml b/.idea/cat-invaders.iml
+new file mode 100644
+--- /dev/null	(date 1796353788715)
++++ b/.idea/cat-invaders.iml	(date 1796353788715)
+@@ -0,0 +1,9 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<module type="WEB_MODULE" version="4">
++  <component name="Go" enabled="true" />
++  <component name="NewModuleRootManager">
++    <content url="file://$MODULE_DIR$" />
++    <orderEntry type="inheritedJdk" />
++    <orderEntry type="sourceFolder" forTests="false" />
++  </component>
++</module>
+\ No newline at end of file
+Index: .idea/vcs.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/vcs.xml b/.idea/vcs.xml
+new file mode 100644
+--- /dev/null	(date 1796354894664)
++++ b/.idea/vcs.xml	(date 1796354894664)
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="VcsDirectoryMappings">
++    <mapping directory="$PROJECT_DIR$" vcs="Git" />
++  </component>
++</project>
+\ No newline at end of file
+Index: .idea/.gitignore
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/.gitignore b/.idea/.gitignore
+new file mode 100644
+--- /dev/null	(date 1796353786692)
++++ b/.idea/.gitignore	(date 1796353786692)
+@@ -0,0 +1,12 @@
++# Default ignored files
++/shelf/
++/workspace.xml
++# Markdown personal settings
++/markdown.xml
++# Editor-based HTTP Client requests
++/httpRequests/
++# Ignored default folder with query files
++/queries/
++# Datasource local storage ignored files
++/dataSources/
++/dataSources.local.xml
+Index: apps/game-client/go.mod
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/apps/game-client/go.mod b/apps/game-client/go.mod
+new file mode 100644
+--- /dev/null	(date 1796354383507)
++++ b/apps/game-client/go.mod	(date 1796354383507)
+@@ -0,0 +1,3 @@
++module game-client
++
++go 1.27
+Index: .idea/go.imports.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/go.imports.xml b/.idea/go.imports.xml
+new file mode 100644
+--- /dev/null	(date 1796353788742)
++++ b/.idea/go.imports.xml	(date 1796353788742)
+@@ -0,0 +1,10 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="GoImports">
++    <option name="excludedPackages">
++      <array>
++        <option value="golang.org/x/net/context" />
++      </array>
++    </option>
++  </component>
++</project>
+\ No newline at end of file
+Index: .idea/modules.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/modules.xml b/.idea/modules.xml
+new file mode 100644
+--- /dev/null	(date 1796353788720)
++++ b/.idea/modules.xml	(date 1796353788720)
+@@ -0,0 +1,8 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="ProjectModuleManager">
++    <modules>
++      <module fileurl="file://$PROJECT_DIR$/.idea/cat-invaders.iml" filepath="$PROJECT_DIR$/.idea/cat-invaders.iml" />
++    </modules>
++  </component>
++</project>
+\ No newline at end of file
+Index: services/game-api/cmd/api/main.go
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/services/game-api/cmd/api/main.go b/services/game-api/cmd/api/main.go
+new file mode 100644
+--- /dev/null	(date 1796354450946)
++++ b/services/game-api/cmd/api/main.go	(date 1796354450946)
+@@ -0,0 +1,1 @@
++package main
+Index: services/game-api/go.mod
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/services/game-api/go.mod b/services/game-api/go.mod
+new file mode 100644
+--- /dev/null	(date 1796354459894)
++++ b/services/game-api/go.mod	(date 1796354459894)
+@@ -0,0 +1,3 @@
++module game-api
++
++go 1.27
+diff --git a/go.work b/go.work
+new file mode 100644
+diff --git a/README.md b/README.md
+new file mode 100644
+diff --git a/contracts/proto/catinvaders/v1/common.proto b/contracts/proto/catinvaders/v1/common.proto
+new file mode 100644
+diff --git a/contracts/proto/catinvaders/v1/session.proto b/contracts/proto/catinvaders/v1/session.proto
+new file mode 100644
+diff --git a/contracts/proto/catinvaders/v1/game.proto b/contracts/proto/catinvaders/v1/game.proto
+new file mode 100644
+diff --git a/contracts/buf.yaml b/contracts/buf.yaml
+new file mode 100644
+diff --git a/contracts/proto/catinvaders/v1/matchmaking.proto b/contracts/proto/catinvaders/v1/matchmaking.proto
+new file mode 100644
+diff --git a/apps/game-client/Makefile b/apps/game-client/Makefile
+new file mode 100644
+diff --git a/services/game-api/Dockerfile b/services/game-api/Dockerfile
+new file mode 100644

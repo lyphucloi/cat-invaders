@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="ALL" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="8fddd87a-fd28-47fe-9753-e01273137d7a" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/shelf/Changes.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/shelf/Changes/shelved.patch" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Go File" />
+      </list>
+    </option>
+  </component>
+  <component name="GOROOT" url="file://$USER_HOME$/sdk/go1.27.4" />
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;lyphucloi&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/lyphucloi/cat-invaders.git&quot;,
+    &quot;accountId&quot;: &quot;0bf06df8-9c38-4780-bca0-5d405e35d0fe&quot;
+  }
+}</component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="2.6380372208068565" />
+      <entry key="MS500" value="4.249542166465511" />
+      <entry key="S2" value="4.7917564893515365" />
+      <entry key="S5" value="4.914882023630098" />
+      <entry key="S10" value="4.957132185546413" />
+      <entry key="S30" value="5.149260334859869" />
+      <entry key="S60" value="8.44241537198604" />
+      <entry key="M2" value="22.082448394232603" />
+      <entry key="M5" value="52.06214027150246" />
+      <entry key="M10" value="72.0821939111368" />
+      <entry key="M15" value="80.71274087010488" />
+      <entry key="M30" value="90.60785123069147" />
+      <entry key="H1" value="96.10015193863045" />
+      <entry key="H2" value="98.99683561486145" />
+      <entry key="H4" value="100.48480549231805" />
+      <entry key="D1" value="101.74555058537615" />
+      <entry key="W1" value="101.96360278737845" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="7.95824306439164E-105" />
+      <entry key="S5" value="2.2925925657459354E-42" />
+      <entry key="S10" value="1.5141309605664656E-21" />
+      <entry key="S30" value="1.1482976603748208E-7" />
+      <entry key="S60" value="3.3886540991591614E-4" />
+      <entry key="M2" value="0.018408297311699306" />
+      <entry key="M5" value="0.20230445565508995" />
+      <entry key="M10" value="0.4497826760282003" />
+      <entry key="M15" value="0.5870410654908177" />
+      <entry key="M30" value="0.7661860514854184" />
+      <entry key="H1" value="0.8753205421360903" />
+      <entry key="H2" value="0.9355856679834763" />
+      <entry key="H4" value="0.9672567745865006" />
+      <entry key="D1" value="0.9944668178459751" />
+      <entry key="W1" value="0.9992076645051143" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="2.6008059132132026" />
+      <entry key="MS500" value="4.236852080044912" />
+      <entry key="S2" value="4.788123085134856" />
+      <entry key="S5" value="4.9133863972948895" />
+      <entry key="S10" value="4.956377104624631" />
+      <entry key="S30" value="5.1489779731001075" />
+      <entry key="S60" value="8.442281772502108" />
+      <entry key="M2" value="22.099352827281404" />
+      <entry key="M5" value="52.26092051028349" />
+      <entry key="M10" value="72.52845383669143" />
+      <entry key="M15" value="81.29679346011037" />
+      <entry key="M30" value="91.37212646178322" />
+      <entry key="H1" value="96.9743900643358" />
+      <entry key="H2" value="99.93184495576774" />
+      <entry key="H4" value="101.4517648660584" />
+      <entry key="D1" value="102.73996651277821" />
+      <entry key="W1" value="102.96280314886141" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 6,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3MzWGg5Iw4ODMLyQgeSwKB3ebDG" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;DefaultGoTemplateProperty&quot;: &quot;Go File&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.GoLinterPluginOnboardingV2&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.GoLinterPluginStorageMigration&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.GoOptimizationToolWindowEnableInLayout.v333333&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.go.analysis.ui.options.defaults&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.go.application.removed.from.services&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.go.formatter.settings.were.checked&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.go.modules.go.list.on.any.changes.was.set&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/akiya&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;onboarding.tips.debug.path&quot;: &quot;E:/Work/cat-invaders/main.go&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.keymap&quot;
+  }
+}</component>
+  <component name="RunManager">
+    <configuration name="go build cat-invaders/" type="GoApplicationRunConfiguration" factoryName="Go Application" nameIsGenerated="true">
+      <module name="cat-invaders" />
+      <working_directory value="$PROJECT_DIR$" />
+      <kind value="PACKAGE" />
+      <package value="cat-invaders" />
+      <directory value="$PROJECT_DIR$" />
+      <auto_managed_config_id value="$PROJECT_DIR$" />
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-gosdk-63c95d513abe-57f1b89dcace-org.jetbrains.plugins.go.sharedIndexes.bundled-GO-263.7307.354" />
+        <option value="bundled-js-predefined-d6986cc7102b-56aff7b04f6f-JavaScript-GO-263.7307.354" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="ShelveChangesManager">
+    <option name="groupingKeys">
+      <option value="directory" />
+    </option>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="8fddd87a-fd28-47fe-9753-e01273137d7a" name="Changes" comment="" />
+      <created>1796353781609</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1796353781609</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VgoModernizerVersionTracker">
+    <upgrades>
+      <map>
+        <entry key="$PROJECT_DIR$/apps/game-client/go.mod">
+          <value>
+            <VersionUpgradeInfo>
+              <version>1.27</version>
+              <timestamp>1796354383866</timestamp>
+            </VersionUpgradeInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/go.mod">
+          <value>
+            <VersionUpgradeInfo>
+              <version>1.27</version>
+              <timestamp>1796353786265</timestamp>
+            </VersionUpgradeInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/services/game-api/go.mod">
+          <value>
+            <VersionUpgradeInfo>
+              <version>1.27</version>
+              <timestamp>1796354460249</timestamp>
+            </VersionUpgradeInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/services/matchmaker/go.mod">
+          <value>
+            <VersionUpgradeInfo>
+              <version>1.27</version>
+              <timestamp>1796354517322</timestamp>
+            </VersionUpgradeInfo>
+          </value>
+        </entry>
+      </map>
+    </upgrades>
+  </component>
+</project>
