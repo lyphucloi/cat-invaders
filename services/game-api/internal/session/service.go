@@ -159,6 +159,42 @@ func (s *Service) UpdateStatus(
 	return nil
 }
 
+// AssignServer assigns an allocated game server to a matching session.
+func (s *Service) AssignServer(
+	ctx context.Context,
+	sessionID string,
+	host string,
+	port uint32,
+) error {
+	if host == "" || port == 0 {
+		return fmt.Errorf("invalid game server address")
+	}
+
+	gameSession, err := s.repository.Get(ctx, sessionID)
+	if err != nil {
+		return fmt.Errorf("get session for server assignment: %w", err)
+	}
+
+	if gameSession.GetStatus() != sessionv1.SessionStatus_SESSION_STATUS_MATCHING {
+		return fmt.Errorf(
+			"%w: cannot assign server to session with status %s",
+			ErrInvalidTransition,
+			gameSession.GetStatus(),
+		)
+	}
+
+	gameSession.ServerHost = host
+	gameSession.ServerPort = port
+	gameSession.Status = sessionv1.SessionStatus_SESSION_STATUS_READY
+	gameSession.UpdatedAt = timestamppb.Now()
+
+	if err := s.repository.Update(ctx, gameSession); err != nil {
+		return fmt.Errorf("assign game server: %w", err)
+	}
+
+	return nil
+}
+
 // canTransition defines the allowed session lifecycle transitions.
 func canTransition(
 	current sessionv1.SessionStatus,

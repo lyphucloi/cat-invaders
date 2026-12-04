@@ -1,0 +1,46 @@
+apiVersion: agones.dev/v1
+kind: Fleet
+
+metadata:
+  name: cat-invaders
+  namespace: cat-invaders
+
+spec:
+  replicas: 2
+
+  template:
+    metadata:
+      labels:
+        app: cat-invaders-game-server
+
+    spec:
+      ports:
+        - name: game
+          portPolicy: Dynamic
+          containerPort: 7777
+          protocol: UDP
+
+      health:
+        initialDelaySeconds: 30
+        periodSeconds: 60
+
+      sdkServer:
+        logLevel: Info
+
+      template:
+        metadata:
+          labels:
+            app: cat-invaders-game-server
+
+        spec:
+          containers:
+            - name: game-server
+              image: cat-invaders-game-server:latest
+              imagePullPolicy: IfNotPresent
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 128Mi
+                limits:
+                  cpu: 500m
+                  memory: 512Mi

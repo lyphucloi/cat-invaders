@@ -13,10 +13,12 @@ import (
 	"syscall"
 	"time"
 
+	openmatchpb "github.com/googleforgames/open-match2/v2/pkg/pb"
 	"github.com/grpc-ecosystem/grpc-gateway/v2/runtime"
 	sessionv1 "github.com/lyphucloi/cat-invaders/pkg/pb/catinvaders/session/v1"
 	"github.com/lyphucloi/cat-invaders/services/game-api/internal/config"
 	"github.com/lyphucloi/cat-invaders/services/game-api/internal/handler"
+	"github.com/lyphucloi/cat-invaders/services/game-api/internal/openmatch/matchfunction"
 	"github.com/lyphucloi/cat-invaders/services/game-api/internal/postgres"
 	"github.com/lyphucloi/cat-invaders/services/game-api/internal/session"
 	"google.golang.org/grpc"
@@ -96,6 +98,13 @@ func Run() error {
 	sessionv1.RegisterSessionServiceServer(
 		grpcServer,
 		sessionHandler,
+	)
+
+	mmfServer := matchfunction.NewServer()
+
+	openmatchpb.RegisterMatchMakingFunctionServiceServer(
+		grpcServer,
+		mmfServer,
 	)
 
 	// 9. Initialize REST gateway.

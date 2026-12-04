@@ -2,6 +2,12 @@ app:
   name: cat-invaders-game-api
   environment: development
 
+agones:
+  namespace: cat-invaders
+  fleet_name: cat-invaders
+  kubeconfig: ""
+  game_port_name: game
+
 server:
   host: 0.0.0.0
   port: 8080

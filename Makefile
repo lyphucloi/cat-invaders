@@ -86,3 +86,8 @@ proto-breaking:
 
 .PHONY: proto
 proto: proto-lint proto-generate
+
+.PHONY: game-server
+game-server:
+	@echo Starting local Game Server...
+	powershell -NoProfile -Command "$$env:AGONES_ENABLED='false'; $$env:GAME_SERVER_PORT='7777'; go run ./services/game-server/cmd/server"
