@@ -1,0 +1,3 @@
+ALTER TABLE sessions
+    ADD COLUMN server_host TEXT NOT NULL DEFAULT '',
+    ADD COLUMN server_port INTEGER NOT NULL DEFAULT 0;

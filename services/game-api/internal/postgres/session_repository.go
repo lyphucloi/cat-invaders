@@ -68,6 +68,8 @@ func (r *SessionRepository) Get(
 			id,
 			player_id,
 			status,
+			server_host,
+			server_port,
 			created_at,
 			updated_at
 		FROM sessions
@@ -77,11 +79,13 @@ func (r *SessionRepository) Get(
 	var s sessionv1.Session
 	var status string
 	var createdAt, updatedAt time.Time
+	var serverPort int64
 
 	err := r.db.QueryRowContext(ctx, query, id).Scan(
 		&s.Id,
 		&s.PlayerId,
 		&status,
+		&s.S,
 		&createdAt,
 		&updatedAt,
 	)
