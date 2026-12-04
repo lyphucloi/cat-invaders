@@ -13,6 +13,11 @@ import (
 	"github.com/lyphucloi/cat-invaders/services/game-server/internal/protocol"
 )
 
+const (
+	ConnectionCleanupInterval = 2 * time.Second
+	ConnectionTimeout         = 10 * time.Second
+)
+
 type ConnectionManager struct {
 	mu sync.RWMutex
 
@@ -156,6 +161,9 @@ func (s *GameServer) handlePacket(
 	case protocol.TypeInput:
 		s.handleInput(ctx, data, address)
 
+	case protocol.TypeHeartbeat:
+		s.handleHeartbeat(data, address)
+
 	case protocol.TypeLeave:
 		s.handleLeave(ctx, conn, data, address)
 
@@ -234,6 +242,9 @@ func (s *GameServer) handleInput(
 		return
 	}
 
+	// Refresh connection activity.
+	s.connections.Touch(playerID)
+
 	select {
 	case s.runner.Inputs() <- game.InputCommand{
 		PlayerID: playerID,
@@ -297,6 +308,54 @@ func (s *GameServer) broadcastSnapshot(
 				"address", address,
 				"error", err,
 			)
+		}
+	}
+}
+
+func (s *GameServer) handleHeartbeat(
+	data []byte,
+	address *net.UDPAddr,
+) {
+	packet, err := protocol.DecodeHeartbeat(data)
+	if err != nil {
+		return
+	}
+
+	playerID, exists := s.connections.GetPlayerID(address)
+	if !exists || playerID != packet.PlayerID {
+		return
+	}
+
+	s.connections.Touch(playerID)
+}
+
+func (s *GameServer) cleanupConnections(ctx context.Context) {
+	ticker := time.NewTicker(ConnectionCleanupInterval)
+	defer ticker.Stop()
+
+	for {
+		select {
+		case <-ctx.Done():
+			return
+
+		case <-ticker.C:
+			expired := s.connections.RemoveExpired(ConnectionTimeout)
+
+			for _, playerID := range expired {
+				if err := s.runner.RemovePlayer(ctx, playerID); err != nil {
+					s.logger.Error(
+						"failed to remove expired player",
+						"player_id", playerID,
+						"error", err,
+					)
+					continue
+				}
+
+				s.logger.Info(
+					"player disconnected due to timeout",
+					"player_id", playerID,
+				)
+			}
 		}
 	}
 }

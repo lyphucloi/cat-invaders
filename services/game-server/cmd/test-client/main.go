@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"net"
@@ -98,6 +99,32 @@ func main() {
 
 	_ = conn.SetReadDeadline(time.Time{})
 
+	// Start heartbeat.
+	heartbeatCtx, cancelHeartbeat := context.WithCancel(context.Background())
+	defer cancelHeartbeat()
+
+	go func() {
+		ticker := time.NewTicker(2 * time.Second)
+		defer ticker.Stop()
+
+		for {
+			select {
+			case <-heartbeatCtx.Done():
+				return
+
+			case <-ticker.C:
+				packet := protocol.HeartbeatPacket{
+					Type:     protocol.TypeHeartbeat,
+					PlayerID: playerID,
+				}
+
+				if err := sendPacket(conn, packet); err != nil {
+					return
+				}
+			}
+		}
+	}()
+
 	// Step 3: Start receiving snapshots.
 	packets := make(chan receivedPacket, 32)
 
@@ -144,13 +171,15 @@ func main() {
 		select {
 		case event := <-keys:
 			if event.err != nil {
+				cancelHeartbeat()
 				fmt.Println("keyboard error:", event.err)
-				leave(conn, playerID)
+				leave(conn, playerID, packets)
 				return
 			}
 
 			if event.quit {
-				leave(conn, playerID)
+				cancelHeartbeat()
+				leave(conn, playerID, packets)
 				return
 			}
 
@@ -195,7 +224,11 @@ func sendPacket(conn net.Conn, packet any) error {
 	return err
 }
 
-func leave(conn net.Conn, playerID string) {
+func leave(
+	conn net.Conn,
+	playerID string,
+	packets <-chan receivedPacket,
+) {
 	packet := protocol.LeavePacket{
 		Type:     protocol.TypeLeave,
 		PlayerID: playerID,
@@ -206,25 +239,42 @@ func leave(conn net.Conn, playerID string) {
 		return
 	}
 
-	_ = conn.SetReadDeadline(time.Now().Add(2 * time.Second))
+	fmt.Println("Disconnecting...")
 
-	buffer := make([]byte, 1200)
+	timeout := time.NewTimer(2 * time.Second)
+	defer timeout.Stop()
 
-	n, err := conn.Read(buffer)
-	if err != nil {
-		fmt.Println("did not receive GOODBYE:", err)
-		return
-	}
+	for {
+		select {
+		case received := <-packets:
+			if received.err != nil {
+				fmt.Println("connection closed:", received.err)
+				return
+			}
 
-	var goodbye protocol.GoodbyePacket
+			header, err := protocol.DecodeHeader(received.data)
+			if err != nil {
+				continue
+			}
 
-	if err := json.Unmarshal(buffer[:n], &goodbye); err != nil {
-		fmt.Println("decode GOODBYE:", err)
-		return
-	}
+			if header.Type != protocol.TypeGoodbye {
+				continue
+			}
 
-	if goodbye.Type == protocol.TypeGoodbye {
-		fmt.Println("Disconnected successfully.")
+			var goodbye protocol.GoodbyePacket
+			if err := json.Unmarshal(received.data, &goodbye); err != nil {
+				continue
+			}
+
+			if goodbye.PlayerID == playerID {
+				fmt.Println("Disconnected successfully.")
+				return
+			}
+
+		case <-timeout.C:
+			fmt.Println("Did not receive GOODBYE before timeout.")
+			return
+		}
 	}
 }
 

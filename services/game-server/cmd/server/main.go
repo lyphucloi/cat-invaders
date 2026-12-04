@@ -140,6 +140,15 @@ func (s *GameServer) Run(ctx context.Context) error {
 
 	s.logger.Info("game simulation started", "tick_rate", game.TickRate)
 
+	cleanupCtx, cancelCleanup := context.WithCancel(ctx)
+	defer cancelCleanup()
+
+	var cleanupWG sync.WaitGroup
+
+	cleanupWG.Go(func() {
+		s.cleanupConnections(cleanupCtx)
+	})
+
 	// 4. Start UDP reader.
 	readErrors := make(chan error, 1)
 
@@ -176,6 +185,7 @@ func (s *GameServer) Run(ctx context.Context) error {
 	// 7. Stop background workers.
 	cancelHealth()
 	cancelSimulation()
+	cancelCleanup()
 
 	// Close UDP to unblock ReadFrom.
 	if err := conn.Close(); err != nil {
@@ -185,6 +195,7 @@ func (s *GameServer) Run(ctx context.Context) error {
 	// Wait for all workers.
 	readWG.Wait()
 	simulationWG.Wait()
+	cleanupWG.Wait()
 
 	// 8. Notify Agones.
 	if s.sdk != nil {
