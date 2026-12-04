@@ -6,11 +6,10 @@ import (
 	"net"
 	"os"
 	"strings"
-	"sync"
-
-	"golang.org/x/term"
+	"time"
 
 	"github.com/lyphucloi/cat-invaders/services/game-server/internal/protocol"
+	"golang.org/x/term"
 )
 
 const (
@@ -22,6 +21,18 @@ const (
 	matrixWidth  = 40
 	matrixHeight = 20
 )
+
+type receivedPacket struct {
+	data []byte
+	err  error
+}
+
+type keyEvent struct {
+	moveX int8
+	moveY int8
+	quit  bool
+	err   error
+}
 
 func main() {
 	if !term.IsTerminal(int(os.Stdin.Fd())) {
@@ -44,78 +55,180 @@ func main() {
 	defer conn.Close()
 
 	fmt.Print("\033[2J\033[H")
+	fmt.Println("CAT INVADERS")
+	fmt.Println("Connecting to Game Server...")
 
-	fmt.Println("CAT INVADERS - CONSOLE CLIENT")
-	fmt.Println()
-	fmt.Println("Controls:")
-	fmt.Println("  W / Up Arrow    Move up")
-	fmt.Println("  S / Down Arrow  Move down")
-	fmt.Println("  A / Left Arrow  Move left")
-	fmt.Println("  D / Right Arrow Move right")
-	fmt.Println("  Q               Quit")
-	fmt.Println()
-	fmt.Println("Each key press moves one step.")
-	fmt.Println()
-	fmt.Println("Waiting for snapshots...")
+	// Step 1: Send JOIN.
+	if err := sendPacket(conn, protocol.JoinPacket{
+		Type: protocol.TypeJoin,
+	}); err != nil {
+		fmt.Println("send JOIN:", err)
+		return
+	}
 
-	var sequence uint32
-	var outputMu sync.Mutex
+	// Step 2: Wait for WELCOME.
+	if err := conn.SetReadDeadline(time.Now().Add(5 * time.Second)); err != nil {
+		fmt.Println("set read deadline:", err)
+		return
+	}
 
-	// Receive authoritative snapshots.
+	buffer := make([]byte, 1200)
+
+	n, err := conn.Read(buffer)
+	if err != nil {
+		fmt.Println("waiting for WELCOME:", err)
+		return
+	}
+
+	var welcome protocol.WelcomePacket
+	if err := json.Unmarshal(buffer[:n], &welcome); err != nil {
+		fmt.Println("decode WELCOME:", err)
+		return
+	}
+
+	if welcome.Type != protocol.TypeWelcome || welcome.PlayerID == "" {
+		fmt.Println("invalid WELCOME packet")
+		return
+	}
+
+	playerID := welcome.PlayerID
+
+	fmt.Println("Connected!")
+	fmt.Println("Player ID:", playerID)
+
+	_ = conn.SetReadDeadline(time.Time{})
+
+	// Step 3: Start receiving snapshots.
+	packets := make(chan receivedPacket, 32)
+
 	go func() {
-		buffer := make([]byte, 2048)
-
 		for {
 			n, err := conn.Read(buffer)
 			if err != nil {
+				packets <- receivedPacket{err: err}
 				return
 			}
 
-			snapshot, err := protocol.DecodeSnapshot(buffer[:n])
+			data := make([]byte, n)
+			copy(data, buffer[:n])
+
+			packets <- receivedPacket{data: data}
+		}
+	}()
+
+	// Step 4: Start keyboard input.
+	keys := make(chan keyEvent)
+
+	go func() {
+		for {
+			moveX, moveY, quit, err := readKey()
+
+			keys <- keyEvent{
+				moveX: moveX,
+				moveY: moveY,
+				quit:  quit,
+				err:   err,
+			}
+
+			if quit || err != nil {
+				return
+			}
+		}
+	}()
+
+	var sequence uint32
+
+	renderHeader(playerID)
+
+	for {
+		select {
+		case event := <-keys:
+			if event.err != nil {
+				fmt.Println("keyboard error:", event.err)
+				leave(conn, playerID)
+				return
+			}
+
+			if event.quit {
+				leave(conn, playerID)
+				return
+			}
+
+			sequence++
+
+			packet := protocol.InputPacket{
+				Type:     protocol.TypeInput,
+				PlayerID: playerID,
+				Sequence: sequence,
+				MoveX:    event.moveX,
+				MoveY:    event.moveY,
+			}
+
+			if err := sendPacket(conn, packet); err != nil {
+				fmt.Println("send INPUT:", err)
+				return
+			}
+
+		case received := <-packets:
+			if received.err != nil {
+				fmt.Println("connection closed:", received.err)
+				return
+			}
+
+			snapshot, err := protocol.DecodeSnapshot(received.data)
 			if err != nil {
 				continue
 			}
 
-			outputMu.Lock()
-			render(snapshot)
-			outputMu.Unlock()
-		}
-	}()
-
-	for {
-		moveX, moveY, quit, err := readKey()
-		if err != nil {
-			fmt.Println("keyboard error:", err)
-			return
-		}
-
-		if quit {
-			return
-		}
-
-		sequence++
-
-		packet := protocol.InputPacket{
-			Type:     "input",
-			Sequence: sequence,
-			MoveX:    moveX,
-			MoveY:    moveY,
-		}
-
-		data, err := json.Marshal(packet)
-		if err != nil {
-			continue
-		}
-
-		if _, err := conn.Write(data); err != nil {
-			return
+			render(snapshot, playerID)
 		}
 	}
 }
 
-func readKey() (int8, int8, bool, error) {
-	var moveX, moveY int8
+func sendPacket(conn net.Conn, packet any) error {
+	data, err := json.Marshal(packet)
+	if err != nil {
+		return err
+	}
 
+	_, err = conn.Write(data)
+	return err
+}
+
+func leave(conn net.Conn, playerID string) {
+	packet := protocol.LeavePacket{
+		Type:     protocol.TypeLeave,
+		PlayerID: playerID,
+	}
+
+	if err := sendPacket(conn, packet); err != nil {
+		fmt.Println("send LEAVE:", err)
+		return
+	}
+
+	_ = conn.SetReadDeadline(time.Now().Add(2 * time.Second))
+
+	buffer := make([]byte, 1200)
+
+	n, err := conn.Read(buffer)
+	if err != nil {
+		fmt.Println("did not receive GOODBYE:", err)
+		return
+	}
+
+	var goodbye protocol.GoodbyePacket
+
+	if err := json.Unmarshal(buffer[:n], &goodbye); err != nil {
+		fmt.Println("decode GOODBYE:", err)
+		return
+	}
+
+	if goodbye.Type == protocol.TypeGoodbye {
+		fmt.Println("Disconnected successfully.")
+	}
+}
+
+func readKey() (int8, int8, bool, error) {
 	var b [1]byte
 
 	if _, err := os.Stdin.Read(b[:]); err != nil {
@@ -127,19 +240,18 @@ func readKey() (int8, int8, bool, error) {
 		return 0, 0, true, nil
 
 	case 'w', 'W':
-		moveY = -1
+		return 0, -1, false, nil
 
 	case 's', 'S':
-		moveY = 1
+		return 0, 1, false, nil
 
 	case 'a', 'A':
-		moveX = -1
+		return -1, 0, false, nil
 
 	case 'd', 'D':
-		moveX = 1
+		return 1, 0, false, nil
 
 	case 0x1b:
-		// Arrow keys use ANSI escape sequences.
 		var sequence [2]byte
 
 		if _, err := os.Stdin.Read(sequence[:]); err != nil {
@@ -152,27 +264,35 @@ func readKey() (int8, int8, bool, error) {
 
 		switch sequence[1] {
 		case 'A':
-			moveY = -1
+			return 0, -1, false, nil
 		case 'B':
-			moveY = 1
+			return 0, 1, false, nil
 		case 'C':
-			moveX = 1
+			return 1, 0, false, nil
 		case 'D':
-			moveX = -1
+			return -1, 0, false, nil
 		}
 	}
 
-	return moveX, moveY, false, nil
+	return 0, 0, false, nil
 }
 
-func render(snapshot protocol.SnapshotPacket) {
-	fmt.Print("\033[H\033[2J")
+func renderHeader(playerID string) {
+	fmt.Print("\033[2J\033[H")
+	fmt.Println("==========================================")
+	fmt.Println("             CAT INVADERS")
+	fmt.Println("==========================================")
+	fmt.Println("Player:", playerID)
+	fmt.Println("WASD / Arrow keys = Move | Q = Quit")
+}
+
+func render(snapshot protocol.SnapshotPacket, playerID string) {
+	fmt.Print("\033[H")
 
 	fmt.Println("==========================================")
 	fmt.Println("             CAT INVADERS")
 	fmt.Println("==========================================")
-
-	fmt.Printf("Tick: %d\n", snapshot.Tick)
+	fmt.Printf("Player: %s | Tick: %d\n", playerID, snapshot.Tick)
 
 	var matrix [matrixHeight][matrixWidth]rune
 
@@ -189,7 +309,12 @@ func render(snapshot protocol.SnapshotPacket) {
 		x = max(0, min(x, matrixWidth-1))
 		y = max(0, min(y, matrixHeight-1))
 
-		matrix[y][x] = 'P'
+		marker := 'P'
+		if player.ID != playerID {
+			marker = 'O'
+		}
+
+		matrix[y][x] = marker
 	}
 
 	fmt.Println("+" + strings.Repeat("-", matrixWidth) + "+")
@@ -205,7 +330,6 @@ func render(snapshot protocol.SnapshotPacket) {
 	}
 
 	fmt.Println("+" + strings.Repeat("-", matrixWidth) + "+")
-	fmt.Println()
-	fmt.Println("P = Player")
+	fmt.Println("P = You | O = Other players")
 	fmt.Println("WASD / Arrow keys = Move | Q = Quit")
 }

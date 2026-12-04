@@ -40,6 +40,8 @@ type GameServer struct {
 
 	peerMu sync.RWMutex
 	peer   net.Addr
+
+	connections *ConnectionManager
 }
 
 func main() {
@@ -80,18 +82,15 @@ func run(logger *slog.Logger) error {
 		return fmt.Errorf("create game world: %w", err)
 	}
 
-	if err := world.AddPlayer("player-1"); err != nil {
-		return fmt.Errorf("add initial player: %w", err)
-	}
-
 	runner := game.NewRunner(world)
 
 	server := &GameServer{
-		logger: logger,
-		sdk:    agonesSDK,
-		port:   port,
-		world:  world,
-		runner: runner,
+		logger:      logger,
+		sdk:         agonesSDK,
+		port:        port,
+		world:       world,
+		runner:      runner,
+		connections: NewConnectionManager(),
 	}
 
 	return server.Run(ctx)
@@ -101,7 +100,17 @@ func (s *GameServer) Run(ctx context.Context) error {
 	address := fmt.Sprintf(":%d", s.port)
 
 	// 1. Start UDP listener.
-	conn, err := net.ListenPacket("udp", address)
+	udpAddr, err := net.ResolveUDPAddr("udp", address)
+	if err != nil {
+		return fmt.Errorf("resolve UDP address: %w", err)
+	}
+
+	conn, err := net.ListenUDP("udp", udpAddr)
+	if err != nil {
+		return fmt.Errorf("listen UDP: %w", err)
+	}
+	defer conn.Close()
+
 	if err != nil {
 		return fmt.Errorf("listen on UDP %s: %w", address, err)
 	}
@@ -125,7 +134,7 @@ func (s *GameServer) Run(ctx context.Context) error {
 
 	simulationWG.Go(func() {
 		s.runner.Run(simulationCtx, func(snapshot game.Snapshot) {
-			s.sendSnapshot(conn, snapshot)
+			s.broadcastSnapshot(conn, snapshot)
 		})
 	})
 
@@ -191,56 +200,24 @@ func (s *GameServer) Run(ctx context.Context) error {
 
 func (s *GameServer) readPackets(
 	ctx context.Context,
-	conn net.PacketConn,
+	conn *net.UDPConn,
 ) error {
-	buffer := make([]byte, maxUDPPacketSize+1)
+	buffer := make([]byte, 1200)
 
 	for {
-		n, remoteAddr, err := conn.ReadFrom(buffer)
+		n, address, err := conn.ReadFromUDP(buffer)
 		if err != nil {
+			if ctx.Err() != nil {
+				return nil
+			}
+
 			return err
 		}
 
-		if n > maxUDPPacketSize {
-			s.logger.Warn(
-				"UDP packet exceeds maximum size",
-				"remote", remoteAddr.String(),
-				"size", n,
-			)
-			continue
-		}
+		packet := make([]byte, n)
+		copy(packet, buffer[:n])
 
-		input, err := protocol.DecodeInput(buffer[:n])
-		if err != nil {
-			s.logger.Warn(
-				"invalid input packet",
-				"remote", remoteAddr.String(),
-				"error", err,
-			)
-			continue
-		}
-
-		// Remember the player's UDP address.
-		s.peerMu.Lock()
-		s.peer = remoteAddr
-		s.peerMu.Unlock()
-
-		// Send the input to the simulation runner.
-		select {
-		case s.runner.Inputs() <- game.InputCommand{
-			PlayerID: "player-1",
-			Input:    input,
-		}:
-			s.logger.Debug(
-				"player input received",
-				"sequence", input.Sequence,
-				"move_x", input.MoveX,
-				"move_y", input.MoveY,
-			)
-
-		case <-ctx.Done():
-			return ctx.Err()
-		}
+		s.handlePacket(ctx, conn, packet, address)
 	}
 }
 

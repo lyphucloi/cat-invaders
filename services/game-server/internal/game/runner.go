@@ -6,7 +6,7 @@ import (
 )
 
 const (
-	SnapshotIntervalTicks = 2 // 15 snapshots per second at 30 ticks/sec.
+	SnapshotIntervalTicks = 2
 	InputChannelSize      = 256
 )
 
@@ -15,24 +15,63 @@ type InputCommand struct {
 	Input    Input
 }
 
+type playerCommand struct {
+	playerID string
+	add      bool
+	result   chan error
+}
+
 type Runner struct {
-	world  *World
-	inputs chan InputCommand
+	world          *World
+	inputs         chan InputCommand
+	playerCommands chan playerCommand
 }
 
 func NewRunner(world *World) *Runner {
 	return &Runner{
-		world:  world,
-		inputs: make(chan InputCommand, InputChannelSize),
+		world:          world,
+		inputs:         make(chan InputCommand, InputChannelSize),
+		playerCommands: make(chan playerCommand, InputChannelSize),
 	}
 }
 
-// Inputs returns the channel used by networking to submit player inputs.
 func (r *Runner) Inputs() chan<- InputCommand {
 	return r.inputs
 }
 
-// Run owns all world mutations and snapshot generation.
+func (r *Runner) AddPlayer(ctx context.Context, playerID string) error {
+	return r.executePlayerCommand(ctx, playerID, true)
+}
+
+func (r *Runner) RemovePlayer(ctx context.Context, playerID string) error {
+	return r.executePlayerCommand(ctx, playerID, false)
+}
+
+func (r *Runner) executePlayerCommand(
+	ctx context.Context,
+	playerID string,
+	add bool,
+) error {
+	command := playerCommand{
+		playerID: playerID,
+		add:      add,
+		result:   make(chan error, 1),
+	}
+
+	select {
+	case r.playerCommands <- command:
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+
+	select {
+	case err := <-command.result:
+		return err
+	case <-ctx.Done():
+		return ctx.Err()
+	}
+}
+
 func (r *Runner) Run(
 	ctx context.Context,
 	onSnapshot func(Snapshot),
@@ -45,11 +84,19 @@ func (r *Runner) Run(
 		case <-ctx.Done():
 			return
 
-		case command := <-r.inputs:
-			if err := r.world.ApplyInput(command.PlayerID, command.Input); err != nil {
-				// Invalid or stale inputs are rejected.
-				continue
+		case command := <-r.playerCommands:
+			var err error
+
+			if command.add {
+				err = r.world.AddPlayer(command.playerID)
+			} else {
+				r.world.RemovePlayer(command.playerID)
 			}
+
+			command.result <- err
+
+		case command := <-r.inputs:
+			_ = r.world.ApplyInput(command.PlayerID, command.Input)
 
 		case <-ticker.C:
 			r.world.Tick()
